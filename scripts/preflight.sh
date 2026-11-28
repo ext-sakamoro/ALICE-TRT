@@ -55,6 +55,7 @@ python3 scripts/wgsl_barrier_lint.py
 python3 scripts/test_no_direct_rkyv.py
 python3 scripts/no_direct_rkyv.py
 python3 scripts/test_cargo_test_gpu.py
+python3 scripts/test_gpu_receipt_run.py
 
 step "ci.yml / clippy: lock is current, every alice-* from git, at most one alice-det-math"
 cargo metadata --locked --format-version 1 >/dev/null

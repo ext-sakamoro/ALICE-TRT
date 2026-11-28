@@ -1,0 +1,21 @@
+# The Python binding's GPU value suites. CI builds and imports the extension (scripts/test_python_bindings.py) but
+# runs no binding that takes a GpuDevice; these run on a real GPU machine, which writes a GPU receipt for the tree it
+# ran (scripts/gpu_receipt_run.py, which measures the adapter itself and refuses a software one). The CI evidence
+# receipt of a landing that touches a path below needs that receipt for the landing tree with every suite at rc 0
+# and at least its min passing checks; the landing tool also applies the base's rule, so deleting or weakening this
+# file needs the receipt too. The paths are the GPU code the bindings reach (src/python.rs and the modules it calls,
+# with their shaders), the dependency versions, and this rule with its runner and suite.
+path src/lib.rs
+path src/python.rs
+path src/device.rs
+path src/kernel.rs
+path src/pipeline.rs
+path src/tensor.rs
+path src/weights.rs
+path src/inference.rs
+path Cargo.toml
+path Cargo.lock
+path scripts/gpu-receipt-suites.txt
+path scripts/gpu_receipt_run.py
+path scripts/test_python_gpu.py
+suite test_python_gpu 19
