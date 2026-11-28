@@ -17,6 +17,7 @@ release-quality signal for the Tier A/B/S/C progression on 2026-07-08.
 ## [Unreleased]
 
 ### Added
+- 試験 `scripts/test_python_bindings.py`: 登録した class 5 個の export、device を取る関数が device 以外を拒否すること、空の inference engine を確かめる 3 本 (試験 0 本は失敗、GPU には触らない) `src/python.rs` の pyclass 5 型に `align_of <= 16` の compile 時 assert
 
 - `scripts/test_cargo_test_gpu.py`: `scripts/cargo_test_gpu.sh` が全ての実行に `--test-threads=1` を渡し、別の thread 数を cargo の前に拒むことを、引数を記録する偽の `cargo` で検査 CI と preflight で実行
 - `scripts/wgsl_barrier_lint.py` + `scripts/test_wgsl_barrier_lint.py`: compute kernel の entry point で、最後の workgroup barrier より前に `return` / `discard` が無いことを検査 (`.wgsl` と `src/` の Rust 文字列内の WGSL) CI と preflight で実行し、entry point 0 件は失敗
@@ -27,6 +28,8 @@ release-quality signal for the Tier A/B/S/C progression on 2026-07-08.
 - `tests/analytic_oracle.rs` — 閉形式 oracle 5 本 + ignore 1 (2026-09-17): GPU 三値 matvec が simple / tiled 両 kernel で整数閉形式に exact、scaled kernel は γ 倍、`matmul_batch` の各行が `matvec` と bit 一致、ReLU、2 層 ReLU network の f64 閉形式、packed byte 数と圧縮率の閉形式 (`⌈in/32⌉` padding 込み)、Fix128 GPU add / sub / mul / div / sqrt / dot の dyadic 有理数 bit 一致 (0.5·0.25 = 0.125、1/4、√0.25 = 0.5、Σ i(i+1) = 91 520) + √2 / 1/3 を 1e-12、voice bridge の純音閉形式 (RMS = A/√2、ZCR = 2f/sr、centroid = ½、HTK mel 逆変換)、view bridge の解像度 CI の Fix128 GPU matrix job で実行 (device 不在は fail)
 
 ### Changed
+- `pyo3` を 0.22 から 0.30 に上げた (Python 3.9〜3.15、0.22 は 3.13 まで) binding の code は変えていない Cargo.lock は pyo3 の一族だけを更新
+- CI: clippy の job の setup-python 3.12 の固定を外し、runner の python3 で `python` feature を build し、拡張を debug で build して import する試験を走らせる
 - Law G1 (no-libm-direct): `clippy.toml` で platform の超越関数 (ALICE-Law conformance/gates.toml の G1 で `banned` の 25 個と、保留の `powi`、f32 と f64) を禁止し、CI の `cargo clippy -- -D warnings` (既定と全 feature の 2 通り) が直接の呼び出しを拒む 本番の呼び出し (`voice_bridge` の mel の log10 / powf、`sdf_bridge` の標本数の cbrt) は `alice-det-math` (依存に追加、lock に既にある 6269efc) に、試験と bench の入力の sin も同じに、試験の HTK mel の閉形式は独立の参照として文単位の allow (理由付き) 変異: library と feature の後ろの module に `x.sin()` を足すと clippy が失敗する
 - **Breaking (数値):** `Fix128Gpu::mul` と WGSL の `fix128_mul_kernel` は積を最近接偶数に丸める (落とす下位 64 bit が単位の半分を超えれば 1 単位上げ、ちょうど半分なら偶数側) alice-physics 4.0 の `Fix128` の積と同じ これまでは −∞ への切り捨てで `(−a)·b` と `−(a·b)` が 1 単位ずれた 試験: `fix128_gpu_mul_rounds_to_nearest_ties_to_even_on_both_signs` / `wgpu_mul_rounds_to_nearest_ties_to_even_on_both_signs` (閉形式の 10 例: 半単位ちょうど・わずかに上・0.75、正負)
 - WGSL の積の kernel は 1 つの写し (`fix128_mul_kernel_wgsl!`) を積を使う 12 の shader に `concat!` で継ぐ これまでは 11 の shader が手で写した kernel を持っていた 試験: `every_multiplying_shader_splices_the_one_kernel` (全 22 shader を見て積を持つ 12 件を比較、0 件は失敗)

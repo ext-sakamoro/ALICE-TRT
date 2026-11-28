@@ -28,7 +28,7 @@ case "${1:-}" in
 esac
 
 # the feature set every CI job that builds the crate uses (sdf / cuda are not
-# built in CI; python is linted only)
+# built in CI; python is linted and its extension imported by scripts/test_python_bindings.py)
 CI_FEATURES='ffi,view,voice,fix128-arithmetic,physics-solver,db,sdf'
 
 step() { printf '\n\033[1;34m== %s\033[0m\n' "$*"; }
@@ -72,11 +72,12 @@ PY
 step "ci.yml / clippy (default features, all targets)"
 cargo +1.92.0 clippy --all-targets -- -D warnings
 
-# pyo3 0.22 knows CPython up to 3.13; with a newer local interpreter the
-# forward-compatibility switch lets the extension module type-check (CI pins 3.12)
+# pyo3 0.30 builds against the local python3 as CI builds against the runner's (no forward-compatibility switch)
 step "ci.yml / clippy (every feature CI builds, all targets)"
-PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 \
-  cargo +1.92.0 clippy --all-targets --features "ffi,python,view,voice,fix128-arithmetic,physics-solver,db,sdf" -- -D warnings
+cargo +1.92.0 clippy --all-targets --features "ffi,python,view,voice,fix128-arithmetic,physics-solver,db,sdf" -- -D warnings
+
+step "ci.yml / Python binding tests (python3)"
+python3 scripts/test_python_bindings.py
 
 step "ci.yml / doc (RUSTDOCFLAGS=-Dwarnings)"
 RUSTDOCFLAGS="-Dwarnings" cargo +1.92.0 doc --lib --no-deps

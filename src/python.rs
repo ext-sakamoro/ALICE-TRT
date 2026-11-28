@@ -343,6 +343,15 @@ impl PyInferenceEngine {
     }
 }
 
+// CPython allocates every object (and the pyclass contents inside it) on a 16-byte boundary; a pyclass
+// whose contents need a larger alignment is undefined behaviour (debug builds abort with a misaligned
+// pointer dereference, release builds run silently on a misaligned address). Hold such data in a Box.
+const _: () = assert!(core::mem::align_of::<PyGpuDevice>() <= 16);
+const _: () = assert!(core::mem::align_of::<PyGpuTernaryWeight>() <= 16);
+const _: () = assert!(core::mem::align_of::<PyGpuTensor>() <= 16);
+const _: () = assert!(core::mem::align_of::<PyTernaryCompute>() <= 16);
+const _: () = assert!(core::mem::align_of::<PyInferenceEngine>() <= 16);
+
 /// Pythonモジュール登録
 #[pymodule]
 fn alice_trt(m: &Bound<'_, PyModule>) -> PyResult<()> {
