@@ -21,6 +21,9 @@ db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/rustsec/advisory-db"]
 version = 2
 yanked = "deny"
+# cargo-deny 0.22 checks unmaintained advisories only for workspace crates by default: "all" keeps the
+# transitive ones checked on every version, so the ignores below stay live
+unmaintained = "all"
 ignore = [
     # pyo3 0.22 (feature `python` only). Fixed in pyo3 0.24.1 / 0.29; the
     # upgrade changes the binding API used by src/python.rs and is pending.
