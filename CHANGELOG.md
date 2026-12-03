@@ -29,6 +29,7 @@ release-quality signal for the Tier A/B/S/C progression on 2026-07-08.
 - `tests/analytic_oracle.rs` — 閉形式 oracle 5 本 + ignore 1 (2026-09-17): GPU 三値 matvec が simple / tiled 両 kernel で整数閉形式に exact、scaled kernel は γ 倍、`matmul_batch` の各行が `matvec` と bit 一致、ReLU、2 層 ReLU network の f64 閉形式、packed byte 数と圧縮率の閉形式 (`⌈in/32⌉` padding 込み)、Fix128 GPU add / sub / mul / div / sqrt / dot の dyadic 有理数 bit 一致 (0.5·0.25 = 0.125、1/4、√0.25 = 0.5、Σ i(i+1) = 91 520) + √2 / 1/3 を 1e-12、voice bridge の純音閉形式 (RMS = A/√2、ZCR = 2f/sr、centroid = ½、HTK mel 逆変換)、view bridge の解像度 CI の Fix128 GPU matrix job で実行 (device 不在は fail)
 
 ### Changed
+- 依存: alice-physics の要求を `">=4, <6"` の範囲にする (lock は動かさない、build される版は変わらない) 4 と 5 の違いはこの crate が使わない型だけで、範囲にすると同じ git の取得元を使う他の crate と要求が食い違わない
 - `pyo3` を 0.22 から 0.30 に上げた (Python 3.9〜3.15、0.22 は 3.13 まで) binding の code は変えていない Cargo.lock は pyo3 の一族だけを更新
 - CI: clippy の job の setup-python 3.12 の固定を外し、runner の python3 で `python` feature を build し、拡張を debug で build して import する試験を走らせる
 - Law G1 (no-libm-direct): `clippy.toml` で platform の超越関数 (ALICE-Law conformance/gates.toml の G1 で `banned` の 25 個と、保留の `powi`、f32 と f64) を禁止し、CI の `cargo clippy -- -D warnings` (既定と全 feature の 2 通り) が直接の呼び出しを拒む 本番の呼び出し (`voice_bridge` の mel の log10 / powf、`sdf_bridge` の標本数の cbrt) は `alice-det-math` (依存に追加、lock に既にある 6269efc) に、試験と bench の入力の sin も同じに、試験の HTK mel の閉形式は独立の参照として文単位の allow (理由付き) 変異: library と feature の後ろの module に `x.sin()` を足すと clippy が失敗する
