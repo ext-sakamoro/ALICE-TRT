@@ -21,11 +21,11 @@ db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/rustsec/advisory-db"]
 version = 2
 yanked = "deny"
+# cargo-deny 0.22 checks unmaintained advisories only for workspace crates by default: "all" keeps the
+# transitive ones checked on every version, so the ignores below stay live
+unmaintained = "all"
+unused-ignored-advisory = "deny"
 ignore = [
-    # pyo3 0.22 (feature `python` only). Fixed in pyo3 0.24.1 / 0.29; the
-    # upgrade changes the binding API used by src/python.rs and is pending.
-    "RUSTSEC-2025-0020",  # PyString::from_object buffer overflow
-    "RUSTSEC-2026-0177",  # PyCFunction::new_closure missing Sync bound
     # paste (unmaintained) reaches the graph through wgpu-hal 24 -> metal 0.31;
     # it is a proc-macro with no runtime code. Drops out with a wgpu upgrade.
     "RUSTSEC-2024-0436",
