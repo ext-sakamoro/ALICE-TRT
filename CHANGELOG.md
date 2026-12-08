@@ -16,6 +16,9 @@ release-quality signal for the Tier A/B/S/C progression on 2026-07-08.
 
 ## [Unreleased]
 
+### Security
+- serde_json を 1.0.154 から 1.0.157 へ (RUSTSEC-2026-0649 / RUSTSEC-2026-0650、Cargo.lock 1 個、他の依存は動かしていない)
+
 ### Added
 - GPU の値の試験 `scripts/test_python_gpu.py`: GpuDevice を取る binding (テンソルの往復、三値の行列ベクトル積とその scale 版を 4 形状で、バッチの積、ReLU、2 層の推論、使用済みの重みの拒否) を、試験側で書き下した整数の積と完全一致で照合する 19 項目 CI には GPU が無いので、`scripts/gpu-receipt-suites.txt` の path を触る取り込みは、実 GPU 機で `scripts/gpu_receipt_run.py` が書いた受領 (adapter は vulkaninfo で測り software adapter を拒否、run.log は 1 回で書いてその bytes の hash を記録し、書いた後は何も足さず読み直して検査) を要る runner の試験 `scripts/test_gpu_receipt_run.py` (書いた後に run.log へ足す・削る、空白区切りや software の adapter 行は検査で落ちる) を CI と preflight に追加
 - 試験 `scripts/test_python_bindings.py`: 登録した class 5 個の export、device を取る関数が device 以外を拒否すること、空の inference engine を確かめる 3 本 (試験 0 本は失敗、GPU には触らない) `src/python.rs` の pyclass 5 型に `align_of <= 16` の compile 時 assert
