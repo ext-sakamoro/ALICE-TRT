@@ -59,16 +59,16 @@ dependencies = [
 
 [[package]]
 name = "alice-physics"
-version = "4.0.0"
-source = "git+https://github.com/ext-sakamoro/ALICE-Physics?branch=main#5e23fdf18315958031418d20111779a9faf2170a"
+version = "6.0.0"
+source = "git+https://github.com/ext-sakamoro/ALICE-Physics?branch=main#b909a796677431134e49e69fa76a04f39b08199f"
 dependencies = [
  "alice-physics-core",
 ]
 
 [[package]]
 name = "alice-physics-core"
-version = "4.0.0"
-source = "git+https://github.com/ext-sakamoro/ALICE-Physics?branch=main#5e23fdf18315958031418d20111779a9faf2170a"
+version = "6.0.0"
+source = "git+https://github.com/ext-sakamoro/ALICE-Physics?branch=main#b909a796677431134e49e69fa76a04f39b08199f"
 dependencies = [
  "alice-det-math",
  "sha2",
