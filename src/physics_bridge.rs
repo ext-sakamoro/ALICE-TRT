@@ -2616,9 +2616,12 @@ mod solver_bridge {
             // The adapter computes the linear contact projection, not the
             // point-constraint contact of this alice-physics: the world refuses
             // it with both identifiers, and nothing runs.
-            let err = world_gpu
+            let refused = world_gpu
                 .step_with_bridge(&mut adapter, dt)
                 .expect_err("the adapter does not compute under this build's semantics");
+            let alice_physics::world_participant::StepError::BridgeMismatch(err) = refused else {
+                panic!("refused for the bridge, got {refused:?}");
+            };
             assert_eq!(err.bridge, "step_with_bridge");
             assert_eq!(err.peer, "gpu-solver-bridge");
             assert_eq!(err.found, super::TRT_SOLVER_ADAPTER_SEMANTICS_ID);
@@ -2677,9 +2680,12 @@ mod solver_bridge {
             // The adapter computes the linear contact projection, not the
             // point-constraint contact of this alice-physics: the world refuses
             // it with both identifiers, and nothing runs.
-            let err = world_gpu
+            let refused = world_gpu
                 .step_with_bridge(&mut adapter, dt)
                 .expect_err("the adapter does not compute under this build's semantics");
+            let alice_physics::world_participant::StepError::BridgeMismatch(err) = refused else {
+                panic!("refused for the bridge, got {refused:?}");
+            };
             assert_eq!(err.bridge, "step_with_bridge");
             assert_eq!(err.peer, "gpu-solver-bridge");
             assert_eq!(err.found, super::TRT_SOLVER_ADAPTER_SEMANTICS_ID);
