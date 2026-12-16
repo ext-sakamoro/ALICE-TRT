@@ -34,6 +34,7 @@ release-quality signal for the Tier A/B/S/C progression on 2026-07-08.
 
 ### Changed
 - 依存: Cargo.lock の alice-physics と alice-physics-core を 6.0.0 (ALICE-Physics main b909a796) に進める (他の行は動かさない)
+- 依存: alice-physics の要求を `"7"` にする 7.0 は流体の減衰を秒あたりの率にし (`FluidConfig::damping` を除く)、mpm2d に壁を足す この crate はどちらも使わないので code の変更は無い Cargo.lock の alice-physics と alice-physics-core を 7.0.0 (33e80138) に進める (他の行は動かさない)
 - 依存: alice-physics の要求を `"6"` にする 6.0 で `step_with_bridge` の拒否は world の `StepError` の `BridgeMismatch` になり、`physics_bridge` の試験はその variant から識別子を読む (4 と 5 では build できない)
 - 依存: alice-physics の要求を `">=4, <6"` の範囲にする (lock は動かさない、build される版は変わらない) 4 と 5 の違いはこの crate が使わない型だけで、範囲にすると同じ git の取得元を使う他の crate と要求が食い違わない
 - `pyo3` を 0.22 から 0.30 に上げた (Python 3.9〜3.15、0.22 は 3.13 まで) binding の code は変えていない Cargo.lock は pyo3 の一族だけを更新
